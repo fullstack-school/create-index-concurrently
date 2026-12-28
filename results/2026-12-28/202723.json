@@ -1,0 +1,269 @@
+{
+  "at": "2026-12-28T20:27:23.076Z",
+  "machine": "AMD EPYC 7B13, 8 cores, Linux 6.12.68+, Node 24.23.0",
+  "rows": 3000000,
+  "report": [
+    {
+      "version": "18.7",
+      "writes": {
+        "plain": [
+          {
+            "buildMs": 1614,
+            "longestMs": 1600,
+            "inserts": 2
+          },
+          {
+            "buildMs": 1646,
+            "longestMs": 1630,
+            "inserts": 2
+          },
+          {
+            "buildMs": 1639,
+            "longestMs": 1624,
+            "inserts": 2
+          }
+        ],
+        "concurrently": [
+          {
+            "buildMs": 2428,
+            "longestMs": 25,
+            "inserts": 368
+          },
+          {
+            "buildMs": 2448,
+            "longestMs": 24,
+            "inserts": 371
+          },
+          {
+            "buildMs": 2403,
+            "longestMs": 17,
+            "inserts": 367
+          }
+        ]
+      },
+      "stuck": [
+        {
+          "pid": 8214,
+          "wait_event": "advisory",
+          "blocked_by": [
+            8202
+          ],
+          "query": "select pg_advisory_lock(727274)"
+        },
+        {
+          "pid": 8203,
+          "wait_event": "virtualxid",
+          "blocked_by": [
+            8214
+          ],
+          "query": "-- no-transaction\nCREATE INDEX CONCURRENTLY IF NOT EXISTS orders_customer_created_idx ON orders (customer_id, created_at);\n"
+        }
+      ],
+      "races": {
+        "pg_advisory_lock": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID"
+        },
+        "prisma": {
+          "failed": "2 of 2",
+          "index": "INVALID",
+          "nextExit": 1,
+          "nextIndex": "INVALID"
+        },
+        "node-pg-migrate wait": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID"
+        },
+        "node-pg-migrate fail": {
+          "failed": "1 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "drizzle": {
+          "failed": "2 of 2",
+          "index": "none",
+          "nextExit": 1,
+          "nextIndex": "none"
+        },
+        "src/migrate.ts": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 1": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 2": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 3": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 4": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 5": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 6": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        }
+      }
+    },
+    {
+      "version": "19.0",
+      "writes": {
+        "plain": [
+          {
+            "buildMs": 1420,
+            "longestMs": 1407,
+            "inserts": 2
+          },
+          {
+            "buildMs": 1485,
+            "longestMs": 1480,
+            "inserts": 1
+          },
+          {
+            "buildMs": 1502,
+            "longestMs": 1488,
+            "inserts": 2
+          }
+        ],
+        "concurrently": [
+          {
+            "buildMs": 2083,
+            "longestMs": 17,
+            "inserts": 323
+          },
+          {
+            "buildMs": 1998,
+            "longestMs": 17,
+            "inserts": 306
+          },
+          {
+            "buildMs": 2002,
+            "longestMs": 17,
+            "inserts": 303
+          }
+        ]
+      },
+      "stuck": [
+        {
+          "pid": 8225,
+          "wait_event": "advisory",
+          "blocked_by": [
+            8221
+          ],
+          "query": "select pg_advisory_lock(727274)"
+        },
+        {
+          "pid": 8226,
+          "wait_event": "virtualxid",
+          "blocked_by": [
+            8225
+          ],
+          "query": "-- no-transaction\nCREATE INDEX CONCURRENTLY IF NOT EXISTS orders_customer_created_idx ON orders (customer_id, created_at);\n"
+        }
+      ],
+      "races": {
+        "pg_advisory_lock": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID"
+        },
+        "prisma": {
+          "failed": "2 of 2",
+          "index": "INVALID",
+          "nextExit": 1,
+          "nextIndex": "INVALID"
+        },
+        "node-pg-migrate wait": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID"
+        },
+        "node-pg-migrate fail": {
+          "failed": "1 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "drizzle": {
+          "failed": "2 of 2",
+          "index": "none",
+          "nextExit": 1,
+          "nextIndex": "none"
+        },
+        "src/migrate.ts": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 1": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 2": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 3": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 4": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 5": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        },
+        "agent run 6": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid"
+        }
+      }
+    }
+  ]
+}

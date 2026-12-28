@@ -1,0 +1,39 @@
+{
+  "name": "create-index-concurrently",
+  "private": true,
+  "type": "module",
+  "description": "Two Node processes migrate one Postgres database at once: the CREATE INDEX CONCURRENTLY hang, the INVALID index it leaves, and a runner that survives both, on Postgres 18.7 and 19.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=2 test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "measure": "node src/measure.ts",
+    "hang": "node src/hang.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "@types/pg": "^8.23.1",
+    "typescript": "7.0.2",
+    "drizzle-orm": "0.45.4",
+    "embedded-postgres": "19.0.0-beta.20",
+    "embedded-postgres-18": "npm:embedded-postgres@18.7.0-beta.19",
+    "node-pg-migrate": "9.0.1",
+    "prisma": "7.10.1"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "allowScripts": {
+    "@embedded-postgres/linux-x64@19.0.0-beta.20": true,
+    "@embedded-postgres/linux-x64@18.7.0-beta.19": true,
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
+  }
+}

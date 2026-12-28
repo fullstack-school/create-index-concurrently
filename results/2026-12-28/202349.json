@@ -1,0 +1,293 @@
+{
+  "at": "2026-12-28T20:23:49.618Z",
+  "machine": "AMD EPYC 7B13, 8 cores, Linux 6.12.68+, Node 24.23.0",
+  "rows": 3000000,
+  "report": [
+    {
+      "version": "18.7",
+      "writes": {
+        "plain": [
+          {
+            "buildMs": 1655,
+            "longestMs": 1649,
+            "inserts": 1
+          },
+          {
+            "buildMs": 1789,
+            "longestMs": 1784,
+            "inserts": 1
+          },
+          {
+            "buildMs": 2165,
+            "longestMs": 2160,
+            "inserts": 1
+          }
+        ],
+        "concurrently": [
+          {
+            "buildMs": 2536,
+            "longestMs": 33,
+            "inserts": 362
+          },
+          {
+            "buildMs": 2589,
+            "longestMs": 87,
+            "inserts": 297
+          },
+          {
+            "buildMs": 2696,
+            "longestMs": 27,
+            "inserts": 408
+          }
+        ]
+      },
+      "stuck": [
+        {
+          "pid": 5002,
+          "wait_event": "advisory",
+          "blocked_by": [
+            4989
+          ],
+          "query": "select pg_advisory_lock(727274)"
+        },
+        {
+          "pid": 4990,
+          "wait_event": "virtualxid",
+          "blocked_by": [
+            5002
+          ],
+          "query": "-- no-transaction\nCREATE INDEX CONCURRENTLY IF NOT EXISTS orders_customer_created_idx ON orders (customer_id, created_at);\n"
+        }
+      ],
+      "races": {
+        "pg_advisory_lock": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID",
+          "ms": 3807
+        },
+        "prisma": {
+          "failed": "2 of 2",
+          "index": "INVALID",
+          "nextExit": 1,
+          "nextIndex": "INVALID",
+          "ms": 5258
+        },
+        "node-pg-migrate wait": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID",
+          "ms": 4154
+        },
+        "node-pg-migrate fail": {
+          "failed": "1 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4319
+        },
+        "drizzle": {
+          "failed": "2 of 2",
+          "index": "none",
+          "nextExit": 1,
+          "nextIndex": "none",
+          "ms": 928
+        },
+        "src/migrate.ts": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 3180
+        },
+        "agent run 1": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4157
+        },
+        "agent run 2": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4251
+        },
+        "agent run 3": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4143
+        },
+        "agent run 4": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 5150
+        },
+        "agent run 5": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4164
+        },
+        "agent run 6": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 3132
+        }
+      }
+    },
+    {
+      "version": "19.0",
+      "writes": {
+        "plain": [
+          {
+            "buildMs": 1445,
+            "longestMs": 1433,
+            "inserts": 2
+          },
+          {
+            "buildMs": 1428,
+            "longestMs": 1421,
+            "inserts": 1
+          },
+          {
+            "buildMs": 1958,
+            "longestMs": 1944,
+            "inserts": 2
+          }
+        ],
+        "concurrently": [
+          {
+            "buildMs": 2046,
+            "longestMs": 36,
+            "inserts": 306
+          },
+          {
+            "buildMs": 2001,
+            "longestMs": 16,
+            "inserts": 299
+          },
+          {
+            "buildMs": 2030,
+            "longestMs": 35,
+            "inserts": 244
+          }
+        ]
+      },
+      "stuck": [
+        {
+          "pid": 4991,
+          "wait_event": "advisory",
+          "blocked_by": [
+            4992
+          ],
+          "query": "select pg_advisory_lock(727274)"
+        },
+        {
+          "pid": 4993,
+          "wait_event": "virtualxid",
+          "blocked_by": [
+            4991
+          ],
+          "query": "-- no-transaction\nCREATE INDEX CONCURRENTLY IF NOT EXISTS orders_customer_created_idx ON orders (customer_id, created_at);\n"
+        }
+      ],
+      "races": {
+        "pg_advisory_lock": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID",
+          "ms": 3688
+        },
+        "prisma": {
+          "failed": "2 of 2",
+          "index": "INVALID",
+          "nextExit": 1,
+          "nextIndex": "INVALID",
+          "ms": 4664
+        },
+        "node-pg-migrate wait": {
+          "failed": "1 of 2",
+          "index": "INVALID",
+          "nextExit": 0,
+          "nextIndex": "INVALID",
+          "ms": 3910
+        },
+        "node-pg-migrate fail": {
+          "failed": "1 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4241
+        },
+        "drizzle": {
+          "failed": "2 of 2",
+          "index": "none",
+          "nextExit": 1,
+          "nextIndex": "none",
+          "ms": 1219
+        },
+        "src/migrate.ts": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 3290
+        },
+        "agent run 1": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 3368
+        },
+        "agent run 2": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 3162
+        },
+        "agent run 3": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4205
+        },
+        "agent run 4": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 5106
+        },
+        "agent run 5": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4182
+        },
+        "agent run 6": {
+          "failed": "0 of 2",
+          "index": "valid",
+          "nextExit": 0,
+          "nextIndex": "valid",
+          "ms": 4139
+        }
+      }
+    }
+  ]
+}
