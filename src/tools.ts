@@ -1,7 +1,7 @@
 import { type Command, race, start } from './race.ts';
 
 const bin = (path: string) => `${import.meta.dirname}/../node_modules/${path}`;
-const prisma = (...args: string[]): Command => ({
+export const prisma = (...args: string[]): Command => ({
   args: [bin('prisma/build/index.js'), ...args],
   cwd: 'tools/prisma',
   env: { PRISMA_HIDE_UPDATE_MESSAGE: '1', CHECKPOINT_DISABLE: '1' },

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { FAST, type Postgres, query, ROWS, startPostgres, VERSIONS } from '../src/postgres.ts';
-import { start } from '../src/race.ts';
-import { PRISMA_DEPLOY, raceTool } from '../src/tools.ts';
+import { start, state } from '../src/race.ts';
+import { PRISMA_DEPLOY, prisma, raceTool } from '../src/tools.ts';
 
 for (const version of VERSIONS) {
   describe(`two instances of a migration tool on Postgres ${version}`, () => {
@@ -13,7 +13,7 @@ for (const version of VERSIONS) {
     });
     after(() => server.stop());
 
-    it('Prisma 7: both fail, the index is INVALID and the next deploy is refused', async () => {
+    it('Prisma 7: both fail, the index is INVALID and the next deploy is refused until you resolve it', async () => {
       const url = await server.copy('big');
       const { exits, index } = await raceTool(url, 'prisma');
       assert.deepEqual(
@@ -27,6 +27,15 @@ for (const version of VERSIONS) {
       const next = await start(url, PRISMA_DEPLOY).done;
       assert.equal(next.exit, 1);
       assert.match(next.output, /P3009/);
+
+      // The way out: drop the index, mark the migration rolled back, deploy once.
+      await query(url, 'drop index concurrently orders_customer_created_idx');
+      assert.equal(
+        (await start(url, prisma('migrate', 'resolve', '--rolled-back', '1_index')).done).exit,
+        0,
+      );
+      assert.equal((await start(url, PRISMA_DEPLOY).done).exit, 0);
+      assert.equal((await state(url)).index?.valid, true);
     });
 
     it('node-pg-migrate, wait: one fails, the other records an INVALID index as migrated', async () => {
