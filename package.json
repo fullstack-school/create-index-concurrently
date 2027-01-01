@@ -17,15 +17,15 @@
     "hang": "node src/hang.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.4",
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
     "@types/pg": "^8.23.1",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "drizzle-orm": "0.45.4",
     "embedded-postgres": "19.0.0-beta.20",
     "embedded-postgres-18": "npm:embedded-postgres@18.7.0-beta.19",
     "node-pg-migrate": "9.0.1",
-    "prisma": "7.10.1"
+    "prisma": "8.0.1"
   },
   "dependencies": {
     "pg": "^8.23.1"
